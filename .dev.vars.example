@@ -1,0 +1,9 @@
+# Copy to .dev.vars for `wrangler dev` and fill in locally. NEVER commit values.
+# Production: `wrangler secret put <NAME>` for each of these.
+HUBSPOT_TOKEN=
+ZOHO_CLIENT_ID=
+ZOHO_CLIENT_SECRET=
+ZOHO_REFRESH_TOKEN=
+WEBHOOK_SECRET=
+PORTAL_ID=
+ADMIN_TOKEN=

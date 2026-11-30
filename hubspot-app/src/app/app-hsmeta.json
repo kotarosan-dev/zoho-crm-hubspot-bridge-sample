@@ -1,0 +1,23 @@
+{
+  "config": {
+    "auth": {
+      "requiredScopes": [
+        "oauth",
+        "crm.objects.contacts.read"
+      ],
+      "type": "static"
+    },
+    "description": "Sends contact creation / property-change webhooks to the Zoho-HubSpot bridge Worker. Prototype for evidence pack; synthetic data only.",
+    "distribution": "private",
+    "name": "Zoho HubSpot Bridge (prototype)",
+    "permittedUrls": {
+      "fetch": [
+        "https://api.hubapi.com"
+      ],
+      "iframe": [],
+      "img": []
+    }
+  },
+  "type": "app",
+  "uid": "zoho_hubspot_bridge_app"
+}

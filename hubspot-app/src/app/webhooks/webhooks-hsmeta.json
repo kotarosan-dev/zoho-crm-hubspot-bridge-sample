@@ -1,0 +1,43 @@
+{
+  "config": {
+    "settings": {
+      "maxConcurrentRequests": 10,
+      "targetUrl": "https://<your-worker>.<your-subdomain>.workers.dev/webhooks/hubspot"
+    },
+    "subscriptions": {
+      "crmObjects": [
+        {
+          "active": true,
+          "objectType": "contact",
+          "subscriptionType": "object.creation"
+        },
+        {
+          "active": true,
+          "objectType": "contact",
+          "propertyName": "email",
+          "subscriptionType": "object.propertyChange"
+        },
+        {
+          "active": true,
+          "objectType": "contact",
+          "propertyName": "firstname",
+          "subscriptionType": "object.propertyChange"
+        },
+        {
+          "active": true,
+          "objectType": "contact",
+          "propertyName": "lastname",
+          "subscriptionType": "object.propertyChange"
+        },
+        {
+          "active": true,
+          "objectType": "contact",
+          "propertyName": "hs_lead_status",
+          "subscriptionType": "object.propertyChange"
+        }
+      ]
+    }
+  },
+  "type": "webhooks",
+  "uid": "zoho_hubspot_bridge_webhooks"
+}

@@ -1,0 +1,45 @@
+{
+  // Zoho CRM <-> HubSpot bridge prototype (synthetic data only, not client work).
+  // Copy this file to wrangler.jsonc and fill in the placeholders.
+  // wrangler.jsonc is listed in .gitignore so your real IDs stay out of the repository.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zoho-hubspot-bridge",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+
+  // Zoho -> HubSpot pull every 15 minutes. The same run then drains the webhook inbox.
+  "triggers": { "crons": ["*/15 * * * *"] },
+
+  // State store = D1 (Workers KV is not used).
+  // Replace database_id with the value printed by `npx wrangler d1 create zoho-hubspot-bridge`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zoho-hubspot-bridge",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Non-secret configuration only. Secrets (HubSpot token, Zoho client secret and
+  // refresh token, webhook secret, admin token, portal ID) are NEVER put here:
+  // use `npx wrangler secret put <NAME>` (or .dev.vars locally).
+  "vars": {
+    // Mandatory safety scope: one COQL condition that limits which Zoho records the
+    // bridge may read and link, e.g. "Last_Name like 'TEST_%'".
+    // While this is empty, the pull and the inbox processing both refuse to run.
+    "ZOHO_SCOPE_FILTER": "<COQL condition or empty>",
+    // Stop creating HubSpot contacts at this count.
+    "CONTACT_CREATE_STOP_AT": "950",
+    // Webhook signature scheme: v3 (verified against a live project-based app) | v2 | v1.
+    "WEBHOOK_SIG_VERSION": "v3",
+    // "1" lets the HubSpot -> Zoho push write to Zoho. Anything else: intents are only
+    // recorded (op_ledger state=held) and Zoho is never called. Keep "0" until you
+    // are ready to write to your Zoho org.
+    "ZOHO_WRITES_ENABLED": "0"
+    // Optional: "HUBSPOT_APP_ID" (appId check on every event), "WEBHOOK_PUBLIC_URL"
+    // (signed URI override when behind a proxy), "WEBHOOK_TOLERANCE_SECONDS" (default 300),
+    // "ZOHO_HUBSPOT_ID_FIELD" (API name of the Zoho field that stores the HubSpot contact ID).
+  }
+}
